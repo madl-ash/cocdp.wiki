@@ -6,7 +6,7 @@
 | --- | ----- | ------------------
 | +00 | 2byte | message id, see [[Protocol Messages]]
 | +02 | 3byte | payload length
-| +05 | 2byte | unknown
+| +05 | 2byte | client version
 | +07 | <length> | encrypted message
 
 # Protocol
@@ -15,6 +15,7 @@
     * len(<basekey>+"nonce") bytes are skipped initially.
     * One stream for client->server, and one stream for server->client communication.
     * the `basekey` is: `fhsd6f86f67rt8fw78fw789we78r9789wer6re`
+    * XOR your payload against the key stream (see the old scramble function from cocutils.py for an example of how to do it).
 * The client connects to port 9339 ( or  843, 1863, 3724, 30000 ) of the server gamea.clashofclans.com
     * note: the server seems to be hosted in the amazon cloud.
 
